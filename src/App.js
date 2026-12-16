@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { useSelector,useDispatch } from "react-redux";
+import { fetchjoke } from "./jokeslice";
 
 function App() {
+
+  const [category,setcategory] = useState()
+  const joke = useSelector(function(state){
+   return state.joke.joke
+  })
+
+  const dispatch = useDispatch()
+  function handlechange(event){
+    setcategory(event.target.value)
+  }
+
+function handlefetch(){
+ dispatch(fetchjoke(category))
+}
+
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+    <input onChange={handlechange} ></input>
+    <button onClick={handlefetch}>GetJokes</button>
+    <h1>{joke}</h1>
     </div>
   );
 }
